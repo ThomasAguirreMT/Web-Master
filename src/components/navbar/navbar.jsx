@@ -8,7 +8,7 @@ export default function Navbar() {
   const [showNavbar, setShowNavbar] = useState(true);
   const location = useLocation();
 
-  const lastScroll = useRef(0); // 🔥 clave
+  const lastScroll = useRef(0); 
 
 useEffect(() => {
   const getScroll = () => {
@@ -33,7 +33,6 @@ useEffect(() => {
 
   window.addEventListener("scroll", handleScroll);
 
-  // 🔥 detecta scroll en TODOS los contenedores
   const elements = document.querySelectorAll("*");
 
   elements.forEach((el) => {

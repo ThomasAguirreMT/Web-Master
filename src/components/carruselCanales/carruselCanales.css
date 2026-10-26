@@ -1,245 +1,261 @@
-/*========================
-SECTION
-========================*/
+/* =========================================================
+   SECCIÓN
+========================================================= */
 
-.canales-section{
-width:100%;
-}
-
-.canales-slider{
-position:relative;
-overflow:hidden;
-
-background:#fff;
-border-radius:26px;
-padding:24px;
+.canales-section {
+  width: 100%;
 }
 
 
+/* =========================================================
+   CONTENEDOR
+========================================================= */
 
-/*========================
-3 x 3 GRID CARRUSEL
-========================*/
+.canales-slider {
+  position: relative;
 
-.canales-track{
-display:grid;
+  width: 100%;
 
-grid-auto-flow:column;
-grid-template-rows:repeat(3,1fr);
+  overflow-x: auto;
+  overflow-y: hidden;
 
-/* 3 columnas visibles */
-grid-auto-columns:210px;
+  background: #ffffff;
 
-gap:18px;
-width:max-content;
+  border-radius: 22px;
 
-animation:
-scrollCanales 48s linear infinite;
 
-will-change:transform;
+  scrollbar-width: none;
+
+  cursor: default;
 }
 
-/* pausa al pasar mouse */
-.canales-slider:hover .canales-track{
-animation-play-state:paused;
-}
-
-
-
-/*========================
-INFINITE LOOP REAL
-========================*/
-
-@keyframes scrollCanales{
-
-0%{
-transform:translateX(0);
-}
-
-100%{
-transform:translateX(-33.333%);
-}
-
+.canales-slider::-webkit-scrollbar {
+  display: none;
 }
 
 
+/* =========================================================
+   TRACK
+========================================================= */
 
-/*========================
-CARDS
-========================*/
+.canales-track {
+  display: grid;
 
-.canal-card{
-width:210px;
-height:130px;
+  grid-auto-flow: column;
 
-background:#fff;
-border:1px solid #dfe6f1;
-border-radius:16px;
+  grid-template-rows: repeat(3, 138px);
 
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
+  grid-auto-columns: 190px;
 
-padding:14px;
-text-align:center;
+  gap: 16px;
 
-transition:.3s ease;
-}
+  width: max-content;
 
-.canal-card:hover{
-transform:
-translateY(-4px)
-scale(1.015);
-
-box-shadow:
-0 12px 24px rgba(0,0,0,.08);
+  padding: 8px 4px;
 }
 
 
+/* =========================================================
+   TARJETAS
+========================================================= */
 
-/*========================
-LOGOS
-========================*/
+.canal-card {
+  width: 190px;
+  height: 138px;
 
-.canal-card img{
-width:60px;
-height:52px;
-object-fit:contain;
-margin-bottom:10px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 14px;
+
+  background: #fff;
+
+  border: 1px solid #e1e6ef;
+
+  border-radius: 17px;
+
+  text-align: center;
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
 }
 
 
+/* =========================================================
+   HOVER
+========================================================= */
 
-/*========================
-TEXT
-========================*/
+@media (hover: hover) and (pointer: fine) {
 
-.canal-card h3{
-font-size:13px;
-font-weight:600;
-line-height:1.35;
-color:#1f2937;
-margin:6px 0 8px;
-}
+  .canal-card:hover {
+    transform: translateY(-4px);
 
+    border-color: #cbd5ff;
 
-
-/*========================
-CHIP
-========================*/
-
-.canal-numero{
-background:#111;
-color:#fff;
-
-font-size:10px;
-padding:4px 12px;
-border-radius:30px;
-}
-
-
-
-/*========================
-FADE EDGES
-========================*/
-
-.canales-slider::before,
-.canales-slider::after{
-content:"";
-position:absolute;
-top:0;
-height:100%;
-width:45px;
-z-index:5;
-pointer-events:none;
-}
-
-.canales-slider::before{
-left:0;
-background:
-linear-gradient(
-90deg,
-white,
-transparent
-);
-}
-
-.canales-slider::after{
-right:0;
-background:
-linear-gradient(
--90deg,
-white,
-transparent
-);
-}
-
-
-
-/*========================
-TABLET
-========================*/
-
-@media(max-width:1100px){
-
-.canales-track{
-grid-auto-columns:180px;
-}
-
-.canal-card{
-width:180px;
-height:120px;
-}
+    box-shadow:
+      0 12px 25px rgba(31, 41, 75, .10);
+  }
 
 }
 
 
+/* =========================================================
+   LOGO
+========================================================= */
 
-/*========================
-MOBILE
-========================*/
+.canal-logo {
+  width: 82px;
+  height: 55px;
 
-@media(max-width:768px){
+  display: flex;
 
-.canales-track{
-grid-template-rows:repeat(2,1fr);
-grid-auto-columns:145px;
-gap:14px;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 8px;
 }
 
-.canal-card{
-width:145px;
-height:110px;
-}
+.canal-card img {
+  width: 80px;
+  height: 55px;
 
-.canal-card img{
-width:44px;
-height:40px;
-}
-
-.canal-card h3{
-font-size:11px;
-}
-
-.canales-slider::before,
-.canales-slider::after{
-display:none;
-}
-
+  object-fit: contain;
 }
 
 
+/* =========================================================
+   NOMBRE
+========================================================= */
 
-/*========================
-SMALL MOBILE
-========================*/
+.canal-card h3 {
+  margin: 0 0 8px;
 
-@media(max-width:480px){
+  color: #020202;
 
-.canal-card{
-width:120px;
-height:100px;
+  font-size: 13px;
+
+  font-weight: 700;
+
+  line-height: 1.25;
 }
+
+
+/* =========================================================
+   CANAL
+========================================================= */
+
+.canal-numero {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 22px;
+
+  padding: 3px 10px;
+
+  border-radius: 20px;
+
+  background: #111827;
+
+  color: #fff;
+
+  font-size: 9px;
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   FADE
+========================================================= */
+
+.canales-fade {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  width: 45px;
+
+  z-index: 5;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .canales-track {
+    grid-auto-columns: 175px;
+
+    grid-template-rows: repeat(3, 130px);
+  }
+
+  .canal-card {
+    width: 175px;
+    height: 130px;
+  }
+
+}
+
+
+/* =========================================================
+   MÓVIL
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .canales-track {
+    grid-template-rows: repeat(2, 115px);
+
+    grid-auto-columns: 145px;
+
+    gap: 12px;
+  }
+
+  .canal-card {
+    width: 145px;
+    height: 115px;
+
+    padding: 10px;
+  }
+
+  .canal-logo {
+    width: 65px;
+    height: 42px;
+
+    margin-bottom: 5px;
+  }
+
+  .canal-card img {
+    width: 62px;
+    height: 42px;
+  }
+
+  .canal-card h3 {
+    font-size: 11px;
+  }
+
+  .canal-numero {
+    font-size: 8px;
+
+    padding: 3px 8px;
+  }
+
+  .canales-fade {
+    width: 25px;
+  }
 
 }
