@@ -1,5 +1,4 @@
 export default function Input({
-
     label,
     required = false,
     type = "text",
@@ -12,8 +11,8 @@ export default function Input({
     maxLength,
     inputMode,
     disabled = false,
-    className = ""
-
+    className = "",
+    autoComplete
 }) {
 
     return (
@@ -49,6 +48,7 @@ export default function Input({
                 maxLength={maxLength}
 
                 inputMode={inputMode}
+                autoComplete={autoComplete}
 
                 className={[
                     className,
