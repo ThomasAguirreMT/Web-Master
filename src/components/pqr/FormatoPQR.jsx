@@ -50,6 +50,7 @@ export default function PQR() {
     const ultimoCorreo = useRef("");
     const timerCorreo = useRef(null);
     const verificacionEnCurso = useRef(false);
+    const [tokenVerificacion, setTokenVerificacion] = useState("");
 
     const [form, setForm] = useState({
         nombre: "",
@@ -89,6 +90,7 @@ export default function PQR() {
         // Si cambia el correo, debe verificarse nuevamente.
         if (key === "correo") {
             setCorreoVerificado(false);
+            setTokenVerificacion("");
             setMensajeCodigo("");
             setCodigo("");
 
@@ -257,6 +259,7 @@ export default function PQR() {
         ultimoCorreo.current = "";
         setCodigo("");
         setCorreoVerificado(false);
+        setTokenVerificacion("");
         verificacionEnCurso.current = false;
 
         await enviarCodigoAutomatico(correo);
@@ -298,8 +301,13 @@ export default function PQR() {
             setVerificandoCodigo(true);
             setMensajeCodigo("");
 
-            await verificarCodigo(correo, codigoIngresado);
+            const respuesta = await verificarCodigo(correo, codigoIngresado);
 
+            if (!respuesta?.token) {
+                throw new Error("El servidor no devolvió el token de verificación.");
+            }
+
+            setTokenVerificacion(respuesta.token);
             setCorreoVerificado(true);
             setMensajeCodigo("Correo verificado correctamente.");
         } catch (error) {
@@ -311,8 +319,8 @@ export default function PQR() {
             setCorreoVerificado(false);
             setMensajeCodigo(
                 error.response?.data?.mensaje ||
-                    error.response?.data?.message ||
-                    "El código es incorrecto o ha expirado. Inténtalo nuevamente."
+                error.response?.data?.message ||
+                "El código es incorrecto o ha expirado. Inténtalo nuevamente."
             );
         } finally {
             verificacionEnCurso.current = false;
@@ -359,7 +367,7 @@ export default function PQR() {
     const submit = async () => {
         if (loading) return;
 
-        if (!correoVerificado) {
+        if (!correoVerificado || !tokenVerificacion) {
             alert(
                 "Debes verificar tu correo electrónico antes de enviar la solicitud."
             );
@@ -376,9 +384,10 @@ export default function PQR() {
         try {
             setLoading(true);
 
-            const data = await enviarPQR(form, file);
+            const data = await enviarPQR(form, file, tokenVerificacion);
 
             setRadicado(data?.radicado || "");
+            setTokenVerificacion("");
             setStep(5);
         } catch (error) {
             console.error(
@@ -388,8 +397,8 @@ export default function PQR() {
 
             alert(
                 error.response?.data?.mensaje ||
-                    error.response?.data?.message ||
-                    "No fue posible enviar la solicitud. Verifica tu conexión e inténtalo nuevamente."
+                error.response?.data?.message ||
+                "No fue posible enviar la solicitud. Verifica tu conexión e inténtalo nuevamente."
             );
         } finally {
             setLoading(false);
