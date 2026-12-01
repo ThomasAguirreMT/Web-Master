@@ -1,0 +1,376 @@
+.fiber-map {
+  --fiber-blue: #5ddcff;
+  --fiber-indigo: #8b7bff;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(68px, 9vw, 120px) 5%;
+  color: #fff;
+  background: #070d2a;
+  isolation: isolate;
+}
+
+.fiber-map::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: 0.38;
+  background-image: linear-gradient(rgba(111, 153, 255, 0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(111, 153, 255, 0.09) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to right, #000, transparent 80%);
+}
+
+.fiber-map__glow {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.fiber-map__glow--one {
+  width: 460px;
+  height: 460px;
+  top: -260px;
+  right: 5%;
+  background: rgba(47, 123, 255, 0.2);
+}
+
+.fiber-map__glow--two {
+  width: 350px;
+  height: 350px;
+  bottom: -220px;
+  left: 20%;
+  background: rgba(111, 74, 255, 0.16);
+}
+
+.fiber-map__content {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.7fr) minmax(520px, 1.3fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 78px);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.fiber-map__copy {
+  max-width: 500px;
+}
+
+.fiber-map__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: var(--fiber-blue);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.fiber-map__eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--fiber-blue);
+}
+
+.fiber-map h2 {
+  margin: 0 0 22px;
+  color: #fff;
+  font-size: clamp(2.1rem, 4vw, 4.1rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.03;
+}
+
+.fiber-map h2 span {
+  display: block;
+  color: transparent;
+  background: linear-gradient(100deg, var(--fiber-blue), var(--fiber-indigo));
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.fiber-map__copy p {
+  max-width: 440px;
+  margin: 0;
+  color: #aeb9d6;
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.fiber-map__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 26px;
+  margin-top: 34px;
+  color: #c2ccea;
+  font-size: 0.78rem;
+}
+
+.fiber-map__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.fiber-map__legend-line {
+  width: 27px;
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--fiber-blue), var(--fiber-indigo));
+  box-shadow: 0 0 10px rgba(93, 220, 255, 0.7);
+}
+
+.fiber-map__legend-node {
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--fiber-blue);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(93, 220, 255, 0.13);
+}
+
+.fiber-map__visual {
+  position: relative;
+  min-height: clamp(600px, 48vw, 760px);
+}
+
+.fiber-map__grid {
+  position: absolute;
+  inset: 8% 4%;
+  border: 1px solid rgba(111, 175, 255, 0.12);
+  border-radius: 50%;
+  transform: rotate(-10deg) skewY(-8deg);
+  box-shadow: inset 0 0 80px rgba(49, 117, 255, 0.06), 0 0 80px rgba(52, 117, 255, 0.08);
+}
+
+.fiber-map__country {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(94%, 610px);
+  transform: translate(-50%, -50%);
+  isolation: isolate;
+}
+
+/* El SVG base trae un pin grande; esta máscara lo oculta sin tocar el mapa
+   ni las rutas animadas que se dibujan encima. */
+.fiber-map__country::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 40.5%;
+  top: 42.1%;
+  width: clamp(24px, 5.8%, 36px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #070d2a 56%, rgba(7, 13, 42, 0.88) 78%, transparent 100%);
+  pointer-events: none;
+}
+
+.fiber-map__base {
+  display: block;
+  width: 100%;
+  opacity: 0.52;
+  filter: drop-shadow(0 0 22px rgba(68, 174, 255, 0.34));
+}
+
+.fiber-map__routes {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fiber-map__route-glow path,
+.fiber-map__route-line path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fiber-map__route-glow path {
+  stroke: rgba(93, 220, 255, 0.7);
+  stroke-width: 4.5;
+}
+
+.fiber-map__route-glow path.route-regional {
+  stroke: rgba(93, 220, 255, 0.28);
+  stroke-width: 3;
+}
+
+.fiber-map__route-glow path.route-local {
+  stroke: rgba(93, 220, 255, 0.16);
+  stroke-width: 2;
+}
+
+.fiber-map__route-line path {
+  stroke: url(#fiber-gradient);
+  stroke-width: 2;
+  stroke-dasharray: 8 5;
+  animation: fiber-flow 4s linear infinite;
+}
+
+.fiber-map__route-line path.route-trunk {
+  stroke: #d8fbff;
+  stroke-width: 2.05;
+  opacity: 0.9;
+}
+
+.fiber-map__route-line path.route-regional {
+  stroke-width: 1.1;
+  opacity: 0.5;
+  stroke-dasharray: 5 6;
+  animation-duration: 5.5s;
+}
+
+.fiber-map__route-line path.route-local {
+  stroke-width: 0.8;
+  opacity: 0.32;
+  stroke-dasharray: 3 7;
+  animation-duration: 6.5s;
+}
+
+.fiber-map__route-line path:nth-child(2n) {
+  animation-duration: 5.5s;
+  animation-direction: reverse;
+}
+
+.fiber-map__signal-pulses circle {
+  fill: var(--fiber-blue);
+  filter: drop-shadow(0 0 5px var(--fiber-blue));
+}
+
+.fiber-map__hub {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.fiber-map__hub-core {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border: 3px solid #d9fbff;
+  border-radius: 50%;
+  background: #238bff;
+  box-shadow: 0 0 0 5px rgba(74, 206, 255, 0.14), 0 0 24px rgba(74, 206, 255, 0.95);
+}
+
+.fiber-map__hub--regional .fiber-map__hub-core,
+.fiber-map__hub--local .fiber-map__hub-core {
+  width: 7px;
+  height: 7px;
+  border-width: 2px;
+  box-shadow: 0 0 0 3px rgba(74, 206, 255, 0.12), 0 0 13px rgba(74, 206, 255, 0.8);
+}
+
+.fiber-map__hub--regional .fiber-map__hub-label,
+.fiber-map__hub--local .fiber-map__hub-label {
+  color: #aabbdc;
+  font-size: 0.58rem;
+  font-weight: 600;
+}
+
+.fiber-map__hub--local .fiber-map__hub-core {
+  width: 4px;
+  height: 4px;
+  border-width: 1px;
+  opacity: 0.9;
+  box-shadow: 0 0 0 2px rgba(74, 206, 255, 0.1), 0 0 8px rgba(74, 206, 255, 0.66);
+}
+
+.fiber-map__hub--local .fiber-map__hub-label {
+  color: #8092b7;
+  font-size: 0.48rem;
+  font-weight: 500;
+  opacity: 0.78;
+}
+
+.fiber-map__hub-label {
+  position: absolute;
+  left: 19px;
+  z-index: 3;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 0;
+  background: rgba(7, 13, 42, 0.2);
+  backdrop-filter: blur(2px);
+  white-space: nowrap;
+  line-height: 1.1;
+  letter-spacing: 0.015em;
+  color: #d6e7ff;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 10px #070d2a;
+}
+
+.fiber-map__hub--primary .fiber-map__hub-label {
+  color: #effcff;
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-shadow: 0 1px 8px #070d2a, 0 0 5px rgba(93, 220, 255, 0.35);
+}
+
+.fiber-map__hub-label.is-hidden {
+  display: none;
+}
+
+.hub-label--top .fiber-map__hub-label { top: -23px; left: -20px; }
+.hub-label--top-right .fiber-map__hub-label { top: -23px; left: 4px; }
+.hub-label--top-left .fiber-map__hub-label { top: -22px; left: -58px; }
+.hub-label--left .fiber-map__hub-label { left: auto; right: 19px; }
+.hub-label--bottom .fiber-map__hub-label { top: 18px; left: -15px; }
+.hub-label--bottom-left .fiber-map__hub-label { top: 17px; left: -45px; }
+
+.hub-label--right .fiber-map__hub-label { left: 18px; }
+.hub-label--right-lower .fiber-map__hub-label { top: 10px; left: 18px; }
+.hub-label--right-upper .fiber-map__hub-label { top: -13px; left: 18px; }
+
+.fiber-map__legend-line--trunk {
+  height: 3px;
+}
+
+.fiber-map__legend-line--secondary {
+  height: 2px;
+  opacity: 0.68;
+}
+
+@keyframes fiber-flow {
+  to { stroke-dashoffset: -52; }
+}
+
+@media (max-width: 850px) {
+  .fiber-map__content {
+    grid-template-columns: 1fr;
+  }
+
+  .fiber-map__copy {
+    max-width: 650px;
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .fiber-map__eyebrow { justify-content: center; }
+  .fiber-map__copy p { margin: 0 auto; }
+  .fiber-map__legend { justify-content: center; }
+  .fiber-map__visual { min-height: 600px; }
+}
+
+@media (max-width: 520px) {
+  .fiber-map { padding-inline: 5%; }
+  .fiber-map h2 { font-size: 2.35rem; }
+  .fiber-map__visual { min-height: 500px; }
+  .fiber-map__country { width: 92%; }
+  .fiber-map__hub-label { font-size: 0.58rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fiber-map__route-line path { animation: none; }
+}
