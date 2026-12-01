@@ -5,6 +5,7 @@ import NuestrosPlanes from "../components/NuestrosPlanes/NuestrosPlanes";
 import RankingSection from "../components/ranking/Ranking";
 import CTAWhatsapp from "../components/planes/planes";
 import ContactSection from "../components/contacto/Contactanos";
+import ColombiaFiberMap from "../components/ColombiaFiberMap/ColombiaFiberMap";
 
 const Internet = () => {
 
@@ -14,11 +15,14 @@ const Internet = () => {
     <>
 
       <DesarrolloHero />
-      <Animations />
+      <ColombiaFiberMap />
+
 
       <NuestrosPlanes />
       <RankingSection />
       <CTAWhatsapp />
+      <Animations />
+
       <ContactSection />
 
 
