@@ -8,7 +8,7 @@ import mensajes from "../../assets/desarrollo/mensajes.svg";
 
 export default function MagicBento() {
   return (
-    <section className="fm-section">
+    <section className="fm-section fm-section--mobile">
       <h2 className="fm-title">
         CARACTERÍSTICAS QUE PODEMOS <br />
         INCORPORAR A SU <span>APLICACIÓN MÓVIL</span>

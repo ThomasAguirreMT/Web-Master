@@ -27,7 +27,7 @@
 /* LINEA */
 .de-line {
   height: 2px;
-  width: 130%;
+  width: 100%;
   margin: 12px 0 14px 0; /* 🔥 quita el auto */
   border-radius: 2px;
 
@@ -39,7 +39,7 @@
     #2e3192,
     transparent
   );
-    margin-left: -20%;
+    margin-left: 0;
 
 }
 /* TEXTO */
@@ -65,8 +65,28 @@
     text-align: center;
   }
 
+  .de-content {
+    width: 100%;
+    min-width: 0;
+  }
+
   .de-image img {
     margin-top: 40px;
     width: 80%;
+  }
+}
+
+@media (max-width: 600px) {
+  .de-section {
+    padding: 64px 24px;
+    gap: 24px;
+  }
+
+  .de-title {
+    font-size: clamp(2rem, 10vw, 2.75rem);
+  }
+
+  .de-image img {
+    width: min(80%, 360px);
   }
 }

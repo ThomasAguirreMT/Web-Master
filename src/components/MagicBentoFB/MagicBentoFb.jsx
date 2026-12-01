@@ -9,7 +9,7 @@ import interfaz from "../../assets/desarrollo/interfaces.svg";
 
 export default function MagicB() {
   return (
-    <section className="fm-section">
+    <section className="fm-section fm-section--frontend">
       <h2 className="fm-title">
         CARACTERÍSTICAS QUE PODEMOS <br />
         INCORPORAR AL <span>FRONTEND</span> DE SU PROYECTO

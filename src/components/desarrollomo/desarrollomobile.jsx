@@ -32,7 +32,7 @@ export default function DesarrolloMobile() {
   };
 
   return (
-    <div className="dm-container">
+    <div className="dm-mobile-page">
 
       {/* HERO */}
       <section

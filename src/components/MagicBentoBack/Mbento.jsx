@@ -7,7 +7,7 @@ import gear from "../../assets/desarrollo/hc.svg";
 
 export default function BackendSection() {
   return (
-    <section className="fm-section">
+    <section className="fm-section fm-section--backend">
       <h2 className="fm-title">
         LO QUE NUESTRO EQUIPO PUEDE <br />
         APORTAR AL <span>BACKEND</span> DE SU <span>PROYECTO</span>

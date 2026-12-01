@@ -1,11 +1,11 @@
 /* CONTENEDOR */
-.dm-container {
+.dm-mobile-page {
   width: 100%;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 /* HERO */
-.dm-hero {
+.dm-mobile-page .dm-hero {
   height: 60vh;
   background-size: cover;
   background-position: center;
@@ -16,20 +16,20 @@
   text-align: center;
 }
 
-.dm-overlay {
+.dm-mobile-page .dm-overlay {
   position: absolute;
   width: 100%;
   height: 100%;
   background: linear-gradient(135deg, rgba(0,191,255,0.6), rgba(30,42,120,0.85));
 }
 
-.dm-content {
+.dm-mobile-page .dm-content {
   position: relative;
   z-index: 2;
   color: #fff;
 }
 
-.dm-badge {
+.dm-mobile-page .dm-badge {
   border: 1px solid #fff;
   padding: 18px 40px;
   border-radius: 12px;
@@ -40,26 +40,26 @@
   font-weight: 800;
 }
 
-.dm-title {
+.dm-mobile-page .dm-title {
   font-size: 50px;
   font-weight: 800;
 }
 
 /* DIVIDER */
-.dm-divider {
+.dm-mobile-page .dm-divider {
   height: 3px;
   background: linear-gradient(90deg, transparent, #fff, transparent);
 }
 
 /* INFO */
-.dm-info {
+.dm-mobile-page .dm-info {
   background: linear-gradient(to bottom, #0c4f66, #000);
   padding: 60px 20px;
   text-align: center;
   color: #fff;
 }
 
-.dm-text {
+.dm-mobile-page .dm-text {
   max-width: 900px;
   margin: auto;
   margin-bottom: 50px;
@@ -69,7 +69,7 @@
 /* =========================
    CARRUSEL
 ========================= */
-.dm-carousel {
+.dm-mobile-page .dm-carousel {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -77,7 +77,7 @@
 }
 
 /* FLECHAS */
-.dm-arrow {
+.dm-mobile-page .dm-arrow {
   background: #fff;
   border: none;
   width: 45px;
@@ -88,19 +88,19 @@
   transition: 0.3s;
 }
 
-.dm-arrow:hover {
+.dm-mobile-page .dm-arrow:hover {
   transform: scale(1.1);
 }
 
 /* CONTENEDOR */
-.dm-items {
+.dm-mobile-page .dm-items {
   position: relative;
   width: 320px;
   height: 140px;
 }
 
 /* ITEM BASE */
-.dm-item {
+.dm-mobile-page .dm-item {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -122,11 +122,11 @@
 }
 
 /* ICONO */
-.dm-item img {
+.dm-mobile-page .dm-item img {
   width: 45px;
 }
 
-.dm-item span {
+.dm-mobile-page .dm-item span {
   font-size: 12px;
   margin-top: 6px;
   color: #ccc;
@@ -137,7 +137,7 @@
 ========================= */
 
 /* CENTRO */
-.dm-item.center {
+.dm-mobile-page .dm-item.center {
   transform: translate(-50%, -50%) scale(1.3);
   opacity: 1;
 
@@ -151,78 +151,67 @@
   z-index: 5;
 }
 
-.dm-item.center span {
+.dm-mobile-page .dm-item.center span {
   color: #00bfff;
   font-weight: 600;
 }
 
 /* LADOS */
-.dm-item.left-1 {
+.dm-mobile-page .dm-item.left-1 {
   transform: translate(-150%, -50%) scale(0.9);
   opacity: 0.7;
   z-index: 4;
 }
 
-.dm-item.right-1 {
+.dm-mobile-page .dm-item.right-1 {
   transform: translate(50%, -50%) scale(0.9);
   opacity: 0.7;
   z-index: 4;
 }
 
 /* OCULTOS */
-.dm-item.hidden {
+.dm-mobile-page .dm-item.hidden {
   opacity: 0;
   pointer-events: none;
 }
 
 /* RESPONSIVE */
 @media (max-width: 900px) {
-  .dm-title {
+  .dm-mobile-page .dm-title {
     font-size: 35px;
   }
 
-  .dm-badge {
+  .dm-mobile-page .dm-badge {
     font-size: 18px;
   }
 }
 
 
-/* 🔥 EVITA SCROLL HORIZONTAL GLOBAL */
-body, html {
-  overflow-x: hidden;
-}
-
-/* CONTENEDOR */
-.dm-container {
-  width: 100%;
-  overflow-x: hidden; /* 🔥 clave */
-}
-
 /* HERO */
-.dm-hero {
+.dm-mobile-page .dm-hero {
   width: 100%;
   max-width: 100%;
-  overflow: hidden; /* 🔥 evita que se salga */
+  overflow: hidden;
 }
 
 /* CONTENIDO */
-.dm-content {
+.dm-mobile-page .dm-content {
   padding: 0 20px;
 }
 
 /* TEXTO GRANDE FIX MOBILE */
 @media (max-width: 600px) {
 
-  .dm-hero {
+  .dm-mobile-page .dm-hero {
     height: 50vh;
   }
 
-  .dm-title {
-    font-size: 26px;   /* 🔥 antes era muy grande */
+  .dm-mobile-page .dm-title {
+    font-size: 26px;
     line-height: 1.2;
   }
 
-  .dm-badge {
+  .dm-mobile-page .dm-badge {
     font-size: 14px;
     padding: 10px 20px;
     margin-top: 40px;

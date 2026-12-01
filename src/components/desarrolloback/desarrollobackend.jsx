@@ -36,7 +36,7 @@ export default function DesarrolloBackend() {
   };
 
   return (
-    <div className="dm-container">
+    <div className="dm-backend-page">
 
       {/* HERO */}
       <section

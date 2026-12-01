@@ -142,8 +142,21 @@ function ColombiaFiberMap() {
       <div className="fiber-map__content">
         <div className="fiber-map__copy">
           <h2 id="fiber-map-title">
-            Una red de fibra que
-            <span> conecta Colombia</span>
+            Una red de fibra que{" "}
+            <span className="fiber-map__title-accent">
+              <span className="fiber-map__title-highlight">conecta</span>{" "}
+              <span className="fiber-map__country-name">
+                <span className="fiber-map__country-part fiber-map__country-part--yellow">
+                  Col
+                </span>
+                <span className="fiber-map__country-part fiber-map__country-part--blue">
+                  omb
+                </span>
+                <span className="fiber-map__country-part fiber-map__country-part--red">
+                  ia
+                </span>
+              </span>
+            </span>
           </h2>
           <p>
             Conectamos ciudades, regiones y comunidades con una red diseñada

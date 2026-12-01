@@ -133,13 +133,13 @@
 
   font-family: "Montserrat", sans-serif;
 
-  font-size: clamp(4rem, 9vw, 10rem);
+  font-size: clamp(4rem, 8.95vw, 10rem);
 
   font-weight: 900;
 
   line-height: 0.8;
 
-  letter-spacing: -7px;
+  letter-spacing: -7.4px;
 
   font-style: italic;
 
@@ -557,7 +557,7 @@
   }
 
   .hero-title {
-    font-size: clamp(4rem, 10vw, 8rem);
+    font-size: clamp(4rem, 9.8vw, 8rem);
   }
 
   .hero-info {
@@ -584,11 +584,12 @@
   }
 
   .hero-title {
-    font-size: clamp(3.5rem, 17vw, 6rem);
+    max-width: 100%;
+    font-size: clamp(2.15rem, 10.7vw, 4rem);
 
-    line-height: 0.88;
+    line-height: 0.94;
 
-    letter-spacing: -3px;
+    letter-spacing: -2.4px;
   }
 
   .hero-line-2 {
@@ -598,11 +599,11 @@
   .hero-line-3 {
     margin-left: 0;
 
-    margin-top: 12px;
+    margin-top: 8px;
 
-    font-size: 0.45em;
+    font-size: 0.42em;
 
-    
+    letter-spacing: -1px;
   }
 
   .hero-info {

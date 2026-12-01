@@ -14,6 +14,12 @@ FONDO DE LA SECCIÓN
 
 }
 
+.ce-title .arrow{
+
+flex:0 0 auto;
+
+}
+
 .ce-section::before{
 
     content:"";
@@ -513,6 +519,26 @@ font-size:28px;
 .ce-title{
 
 font-size:34px;
+
+flex-wrap:wrap;
+
+min-width:0;
+
+max-width:100%;
+
+line-height:1.1;
+
+}
+
+.ce-item p{
+
+overflow-wrap:anywhere;
+
+}
+
+.ce-form{
+
+min-width:0;
 
 }
 
