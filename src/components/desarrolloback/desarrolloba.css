@@ -202,11 +202,24 @@
 @media (max-width: 900px) {
 
   .dm-title {
-    font-size: 40px;
+    font-size: clamp(36px, 7vw, 48px);
+  }
+
+  .dm-content {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 24px;
+    text-align: center;
+  }
+
+  .dm-badge {
+    max-width: 100%;
+    padding: 16px 32px;
+    font-size: clamp(16px, 3vw, 22px);
   }
 
   .dm-items {
-    width: 320px;
+    width: min(320px, 100%);
   }
 
   .dm-item {
@@ -216,5 +229,62 @@
 
   .dm-item img {
     width: 35px;
+  }
+}
+
+@media (max-width: 600px) {
+  .dm-hero {
+    min-height: 420px;
+    height: auto;
+    padding: 48px 0;
+  }
+
+  .dm-content {
+    padding: 0 18px;
+  }
+
+  .dm-badge {
+    padding: 12px 16px;
+    font-size: clamp(12px, 3.6vw, 16px);
+    line-height: 1.4;
+  }
+
+  .dm-title {
+    font-size: clamp(32px, 9vw, 40px);
+    line-height: 1.12;
+  }
+
+  .dm-info {
+    padding: 56px 18px;
+  }
+
+  .dm-carousel {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .dm-arrow {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .dm-items {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+  }
+
+  .dm-item.left-1 {
+    transform: translate(-120%, -50%) scale(0.65);
+  }
+
+  .dm-item.right-1 {
+    transform: translate(20%, -50%) scale(0.65);
+  }
+
+  .dm-item.left-2,
+  .dm-item.right-2 {
+    display: none;
   }
 }

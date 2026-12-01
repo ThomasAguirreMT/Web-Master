@@ -77,7 +77,8 @@
 @media (max-width: 600px) {
 
   .footer {
-  padding: 90px 40px;  }
+    padding: 64px 20px;
+  }
 
   .footer-container {
     grid-template-columns: 1fr;
@@ -96,6 +97,7 @@
 
   .footer-logo {
     margin: 0 auto;
+    max-width: 100%;
   }
 
   /* títulos */

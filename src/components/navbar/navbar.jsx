@@ -8,44 +8,38 @@ export default function Navbar() {
   const [showNavbar, setShowNavbar] = useState(true);
   const location = useLocation();
 
-  const lastScroll = useRef(0); 
+  const lastScroll = useRef(0);
 
-useEffect(() => {
-  const getScroll = () => {
-    return (
-      window.scrollY ||
-      document.documentElement.scrollTop ||
-      document.body.scrollTop
-    );
-  };
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScroll = window.scrollY;
+      setShowNavbar(
+        currentScroll <= 80 || currentScroll < lastScroll.current
+      );
+      lastScroll.current = currentScroll;
+    };
 
-  const handleScroll = () => {
-    const currentScroll = getScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
-    if (currentScroll > lastScroll.current && currentScroll > 80) {
-      setShowNavbar(false);
-    } else {
-      setShowNavbar(true);
-    }
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
-    lastScroll.current = currentScroll;
-  };
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname]);
 
-  window.addEventListener("scroll", handleScroll);
+  useEffect(() => {
+    if (!open) return undefined;
 
-  const elements = document.querySelectorAll("*");
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
 
-  elements.forEach((el) => {
-    el.addEventListener("scroll", handleScroll);
-  });
-
-  return () => {
-    window.removeEventListener("scroll", handleScroll);
-    elements.forEach((el) => {
-      el.removeEventListener("scroll", handleScroll);
-    });
-  };
-}, []);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
 
   const menuItems = [
     { name: "INICIO", path: "/" },
@@ -57,32 +51,49 @@ useEffect(() => {
   ];
 
   return (
-    <nav className={`navbar ${showNavbar ? "show" : "hide"}`}>
+    <nav
+      aria-label="Navegación principal"
+      className={`navbar ${showNavbar || open ? "show" : "hide"} ${
+        open ? "menu-open" : ""
+      }`}
+    >
       <div className="navbar-container">
 
         <div className="navbar-left">
-          <Link to="/">
+          <Link to="/" aria-label="Ir al inicio">
             <img src={logo} alt="Logo" className="brand-logo" />
           </Link>
         </div>
 
-        <div
+        <button
+          type="button"
           className={`menu-toggle ${open ? "active" : ""}`}
-          onClick={() => setOpen(!open)}
+          onClick={() => setOpen((isOpen) => !isOpen)}
+          aria-label={open ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={open}
+          aria-controls="primary-navigation"
         >
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+          <span />
+          <span />
+          <span />
+        </button>
 
-        <ul className={`nav-links ${open ? "open" : ""}`}>
+        <ul
+          id="primary-navigation"
+          className={`nav-links ${open ? "open" : ""}`}
+        >
           {menuItems.map((item) => (
             <li
               key={item.name}
               className={location.pathname === item.path ? "active" : ""}
               onClick={() => setOpen(false)}
             >
-              <Link to={item.path}>{item.name}</Link>
+              <Link
+                to={item.path}
+                aria-current={location.pathname === item.path ? "page" : undefined}
+              >
+                {item.name}
+              </Link>
             </li>
           ))}
         </ul>

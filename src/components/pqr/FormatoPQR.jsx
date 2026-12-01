@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import "./FormatoPQR.css";
+import "./Formatopqr.css";
 
 import Header from "./components/Header";
 import Progress from "./components/Progress";

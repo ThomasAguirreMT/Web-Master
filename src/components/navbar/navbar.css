@@ -35,6 +35,12 @@
     pointer-events: none;
 }
 
+.navbar.menu-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
 /* =========================
    CONTENEDOR
 ========================= */
@@ -214,10 +220,37 @@
 }
 
 /* =========================
-   TABLET Y CELULAR
+   NAVEGACIÓN COMPACTA PARA LAPTOPS
 ========================= */
 
-@media (max-width: 1024px) {
+@media (min-width: 1151px) and (max-width: 1440px) {
+    .navbar-container {
+        padding: 0 24px;
+        gap: 12px;
+    }
+
+    .brand-logo {
+        height: 40px;
+    }
+
+    .nav-links {
+        flex: 1;
+        justify-content: space-between;
+        margin-left: 24px;
+    }
+
+    .nav-links li {
+        padding: 0 12px;
+        font-size: 13px;
+        letter-spacing: 0.8px;
+    }
+}
+
+/* =========================
+   TABLETAS Y CELULARES
+========================= */
+
+@media (max-width: 1150px) {
 
     .navbar {
         height: 65px;
@@ -243,6 +276,11 @@
 
     .menu-toggle {
         display: flex;
+    }
+
+    .menu-toggle:focus-visible {
+        outline: 2px solid #4da3ff;
+        outline-offset: 3px;
     }
 
     /* Hamburguesa convertida en X */
@@ -277,6 +315,7 @@
         position: fixed;
         top: 65px;
         left: 0;
+        right: 0;
 
         width: 100%;
         height: calc(100vh - 65px);
