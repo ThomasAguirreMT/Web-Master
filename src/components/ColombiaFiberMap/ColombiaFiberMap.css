@@ -1,6 +1,7 @@
 .fiber-map {
   --fiber-blue: #5ddcff;
   --fiber-indigo: #8b7bff;
+  --network-cycle: 14s;
   position: relative;
   overflow: hidden;
   padding: clamp(68px, 9vw, 120px) 5%;
@@ -89,10 +90,9 @@
 }
 
 .fiber-map__title-highlight {
-  color: transparent;
-  background: linear-gradient(100deg, var(--fiber-blue), var(--fiber-indigo));
-  background-clip: text;
-  -webkit-background-clip: text;
+  color: #fff;
+  background: none;
+  -webkit-text-fill-color: #fff;
 }
 
 .fiber-map__country-part {
@@ -100,18 +100,18 @@
 }
 
 .fiber-map__country-part--yellow {
-  color: #fcd116;
-  -webkit-text-fill-color: #fcd116;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
 }
 
 .fiber-map__country-part--blue {
-  color: #003893;
-  -webkit-text-fill-color: #003893;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
 }
 
 .fiber-map__country-part--red {
-  color: #ce1126;
-  -webkit-text-fill-color: #ce1126;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
 }
 
 .fiber-map__copy p {
@@ -155,7 +155,8 @@
 
 .fiber-map__visual {
   position: relative;
-  min-height: clamp(600px, 48vw, 760px);
+  /* Prueba reversible: el mapa crece ~11.5% sin modificar sus coordenadas. */
+  min-height: clamp(680px, 66vw, 940px);
 }
 
 .fiber-map__grid {
@@ -171,7 +172,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(94%, 610px);
+  width: min(94%, 680px);
+  aspect-ratio: 584 / 790;
   transform: translate(-50%, -50%);
   isolation: isolate;
 }
@@ -198,6 +200,23 @@
   filter: drop-shadow(0 0 22px rgba(68, 174, 255, 0.34));
 }
 
+.fiber-map__geographic {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+    opacity: 0.95;
+}
+
+.fiber-map__departments path {
+      fill: rgba(7, 13, 42, 0.98);
+      stroke: rgba(139, 221, 255, 0.52);
+  stroke-width: 0.65;
+  vector-effect: non-scaling-stroke;
+}
+
 .fiber-map__routes {
   position: absolute;
   inset: 0;
@@ -212,58 +231,62 @@
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fiber-route-draw var(--network-cycle) ease-in-out var(--route-delay) infinite;
 }
 
 .fiber-map__route-glow path {
+  --route-opacity: 0.7;
   stroke: rgba(93, 220, 255, 0.7);
   stroke-width: 4.5;
 }
 
 .fiber-map__route-glow path.route-regional {
+  --route-opacity: 0.28;
   stroke: rgba(93, 220, 255, 0.28);
   stroke-width: 3;
 }
 
 .fiber-map__route-glow path.route-local {
+  --route-opacity: 0.16;
   stroke: rgba(93, 220, 255, 0.16);
   stroke-width: 2;
 }
 
 .fiber-map__route-line path {
+  --route-opacity: 0.9;
   stroke: url(#fiber-gradient);
   stroke-width: 2;
-  stroke-dasharray: 8 5;
-  animation: fiber-flow 4s linear infinite;
 }
 
 .fiber-map__route-line path.route-trunk {
   stroke: #d8fbff;
   stroke-width: 2.05;
-  opacity: 0.9;
 }
 
 .fiber-map__route-line path.route-regional {
+  --route-opacity: 0.5;
   stroke-width: 1.1;
-  opacity: 0.5;
-  stroke-dasharray: 5 6;
-  animation-duration: 5.5s;
 }
 
 .fiber-map__route-line path.route-local {
+  --route-opacity: 0.32;
   stroke-width: 0.8;
-  opacity: 0.32;
-  stroke-dasharray: 3 7;
-  animation-duration: 6.5s;
-}
-
-.fiber-map__route-line path:nth-child(2n) {
-  animation-duration: 5.5s;
-  animation-direction: reverse;
 }
 
 .fiber-map__signal-pulses circle {
   fill: var(--fiber-blue);
   filter: drop-shadow(0 0 5px var(--fiber-blue));
+  opacity: 0;
+}
+
+.fiber-map__signal-pulses circle.signal-trunk {
+  fill: #d8fbff;
+}
+
+.fiber-map__signal-pulses circle.signal-local {
+  filter: drop-shadow(0 0 3px var(--fiber-blue));
 }
 
 .fiber-map__hub {
@@ -364,8 +387,19 @@
   opacity: 0.68;
 }
 
-@keyframes fiber-flow {
-  to { stroke-dashoffset: -52; }
+@keyframes fiber-route-draw {
+  0%, 4% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  16%, 82% {
+    opacity: var(--route-opacity);
+    stroke-dashoffset: 0;
+  }
+  96%, 100% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
 }
 
 @media (max-width: 850px) {
@@ -382,7 +416,7 @@
   .fiber-map__eyebrow { justify-content: center; }
   .fiber-map__copy p { margin: 0 auto; }
   .fiber-map__legend { justify-content: center; }
-  .fiber-map__visual { min-height: 600px; }
+  .fiber-map__visual { min-height: clamp(620px, 145vw, 860px); }
 }
 
 @media (max-width: 520px) {
@@ -390,17 +424,24 @@
   .fiber-map h2 { font-size: 2.35rem; }
   .fiber-map__visual {
     width: calc(100% + 10%);
-    min-height: clamp(400px, 130vw, 520px);
+    min-height: clamp(520px, 145vw, 700px);
     margin-left: -5%;
     overflow: visible;
   }
   .fiber-map__country {
-    width: 93%;
+    width: 100%;
     max-width: none;
   }
   .fiber-map__hub-label { font-size: 0.58rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fiber-map__route-line path { animation: none; }
+  .fiber-map__route-glow path,
+  .fiber-map__route-line path {
+    animation: none;
+    opacity: var(--route-opacity);
+    stroke-dashoffset: 0;
+  }
+
+  .fiber-map__signal-pulses { display: none; }
 }
