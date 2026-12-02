@@ -7,6 +7,7 @@ import Cobertura from "../components/cobertura/cobertura";
 import Servicios from "../components/servicios/servicios";
 import FloatingButtons from "../components/FloatingButtons/FloatingButtons";
 import AlliesCarousel from "../components/AlliesCarousel/AlliesCarousel";
+import ColombiaFiberMap from "../components/ColombiaFiberMap/ColombiaFiberMap";
 
 
 
@@ -22,6 +23,8 @@ const Home = () => {
   return (
     <>
       <HeroSlider />
+            <ColombiaFiberMap />
+
       <About />
       <Porqueelegirnos />
       <Cobertura />

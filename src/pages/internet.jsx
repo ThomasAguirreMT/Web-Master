@@ -15,7 +15,6 @@ const Internet = () => {
     <>
 
       <DesarrolloHero />
-      <ColombiaFiberMap />
 
 
       <NuestrosPlanes />

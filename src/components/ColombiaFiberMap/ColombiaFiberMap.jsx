@@ -1,6 +1,6 @@
 import "./ColombiaFiberMap.css";
 
-import colombiaMap from "../../assets/cobertura/mapacolombia.svg";
+import colombiaMap from "../../assets/cobertura/mapacolombiaa.webp";
 
 // Coordenadas sobre el viewBox del SVG original (471.66 x 511.06).
 // Los nodos están organizados por nivel para conservar jerarquía visual.
@@ -33,6 +33,8 @@ const cities = [
   { id: "yopal", name: "Yopal", x: 280, y: 220, level: "regional", label: "right" },
   { id: "arauca", name: "Arauca", x: 330, y: 190, level: "regional", label: "right" },
   { id: "quibdo", name: "Quibdó", x: 135, y: 205, level: "regional", label: "left" },
+    { id: "quibdo", name: "Quibdó", x: 135, y: 205, level: "regional", label: "left" },
+
   { id: "mocoa", name: "Mocoa", x: 230, y: 440, level: "regional", label: "right" },
   { id: "leticia", name: "Leticia", x: 302, y: 482, level: "regional", label: "bottom" },
 
@@ -62,6 +64,10 @@ const cities = [
   { id: "puerto-asis", name: "Puerto Asís", x: 218, y: 453, level: "local", label: "left" },
   { id: "garzon", name: "Garzón", x: 238, y: 375, level: "local", label: "right" },
   { id: "pitalito", name: "Pitalito", x: 215, y: 416, level: "local", label: "left" },
+  { id: "pitalito", name: "Pitalito", x: 315, y: 416, level: "local", label: "left" },
+  { id: "pitalito", name: "Pitalito", x: 415, y: 416, level: "local", label: "left" },
+  { id: "pitalito", name: "Pitalito", x: 215, y: 416, level: "local", label: "left" },
+
 ];
 
 // Conexiones jerárquicas: backbone nacional, corredores regionales y última milla.
