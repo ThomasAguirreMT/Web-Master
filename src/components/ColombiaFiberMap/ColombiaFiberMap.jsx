@@ -35,7 +35,7 @@ const cities = [
   { id: "quibdo", name: "Quibdó", x: 135, y: 205, level: "regional", label: "left" },
 
   { id: "mocoa", name: "Mocoa", x: 236, y: 448, level: "regional", label: "right" },
-  { id: "leticia", name: "Leticia", x: 335, y: 480, level: "regional", label: "bottom" },
+  { id: "leticia", name: "Leticia", x: 335, y: 480, level: "regional", label: "top-right" },
   { id: "vichada", name: "Vichada", x: 384, y: 266, level: "regional", label: "right" },
   { id: "guainia", name: "Guainía", x: 382, y: 337, level: "regional", label: "right" },
   { id: "putumayo", name: "Putumayo", x: 224, y: 468, level: "regional", label: "left" },
@@ -194,7 +194,7 @@ function projectGeographicCoordinate([longitude, latitude]) {
   const a = cosineLatitude * deltaLongitude;
   const x = 5000000 + scale * radiusPrimeVertical * (
     a + ((1 - tangentSquared + cosineSquared) * a ** 3) / 6
-      + ((5 - 18 * tangentSquared + tangentSquared ** 2 + 72 * cosineSquared - 58 * secondEccentricitySquared) * a ** 5) / 120
+    + ((5 - 18 * tangentSquared + tangentSquared ** 2 + 72 * cosineSquared - 58 * secondEccentricitySquared) * a ** 5) / 120
   );
   const y = 2000000 + scale * (
     arc - originArc + radiusPrimeVertical * tangentLatitude * (
@@ -330,24 +330,10 @@ function ColombiaFiberMap() {
             </span>
           </h2>
           <p>
-            Conectamos ciudades, regiones y comunidades con una red diseñada
-            para moverse rápido, mantenerse estable y crecer contigo.
+            Conectamos hogares y empresas con internet de alta velocidad, estable y confiable. Llevamos fibra óptica a cada rincón para que siempre estés conectado.
           </p>
 
-          <div className="fiber-map__legend" aria-label="Leyenda del mapa">
-            <span className="fiber-map__legend-item">
-              <i className="fiber-map__legend-line fiber-map__legend-line--trunk" aria-hidden="true" />
-              Red troncal
-            </span>
-            <span className="fiber-map__legend-item">
-              <i className="fiber-map__legend-line fiber-map__legend-line--secondary" aria-hidden="true" />
-              Conexión regional
-            </span>
-            <span className="fiber-map__legend-item">
-              <i className="fiber-map__legend-node" aria-hidden="true" />
-              Nodo principal
-            </span>
-          </div>
+
         </div>
 
         <div className="fiber-map__visual" aria-label="Mapa de la red de fibra óptica en Colombia">

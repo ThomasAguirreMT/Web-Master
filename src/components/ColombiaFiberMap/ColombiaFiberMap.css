@@ -122,37 +122,6 @@
   line-height: 1.75;
 }
 
-.fiber-map__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 26px;
-  margin-top: 34px;
-  color: #c2ccea;
-  font-size: 0.78rem;
-}
-
-.fiber-map__legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.fiber-map__legend-line {
-  width: 27px;
-  height: 3px;
-  border-radius: 99px;
-  background: linear-gradient(90deg, var(--fiber-blue), var(--fiber-indigo));
-  box-shadow: 0 0 10px rgba(93, 220, 255, 0.7);
-}
-
-.fiber-map__legend-node {
-  width: 9px;
-  height: 9px;
-  border: 2px solid var(--fiber-blue);
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px rgba(93, 220, 255, 0.13);
-}
-
 .fiber-map__visual {
   position: relative;
   /* Prueba reversible: el mapa crece ~11.5% sin modificar sus coordenadas. */
@@ -378,15 +347,6 @@
 .hub-label--right-lower .fiber-map__hub-label { top: 10px; left: 18px; }
 .hub-label--right-upper .fiber-map__hub-label { top: -13px; left: 18px; }
 
-.fiber-map__legend-line--trunk {
-  height: 3px;
-}
-
-.fiber-map__legend-line--secondary {
-  height: 2px;
-  opacity: 0.68;
-}
-
 @keyframes fiber-route-draw {
   0%, 4% {
     opacity: 0;
@@ -415,7 +375,6 @@
 
   .fiber-map__eyebrow { justify-content: center; }
   .fiber-map__copy p { margin: 0 auto; }
-  .fiber-map__legend { justify-content: center; }
   .fiber-map__visual { min-height: clamp(620px, 145vw, 860px); }
 }
 

@@ -23,7 +23,6 @@ const Home = () => {
   return (
     <>
       <HeroSlider />
-            <ColombiaFiberMap />
 
       <About />
       <Porqueelegirnos />

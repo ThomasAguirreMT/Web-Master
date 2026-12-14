@@ -13,6 +13,8 @@ const Internet = () => {
 
   return (
     <>
+    
+            <ColombiaFiberMap />
 
       <DesarrolloHero />
 
