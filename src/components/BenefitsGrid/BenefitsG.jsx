@@ -16,9 +16,7 @@ export default function BenefitsGrid() {
       {/* ENCABEZADO */}
       <div className="bnf2-header">
 
-        <span className="bnf2-eyebrow">
-          ¿POR QUÉ ELEGIR WEBMASTER?
-        </span>
+    
 
         <h2 className="bnf2-title">
           <span className="bnf2-title-mark">›</span>
@@ -27,7 +25,7 @@ export default function BenefitsGrid() {
         </h2>
 
         <p className="bnf2-description">
-          Infraestructura, soporte y tecnología especializada para garantizar
+          Infraestructura, soporte y tecnología especializada para ISP enfocada en garantizar
           el rendimiento, la seguridad y la disponibilidad de redes de
           telecomunicaciones.
         </p>

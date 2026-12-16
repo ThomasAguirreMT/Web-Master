@@ -7,30 +7,8 @@
 }
 
 
-/* =========================================================
-   CONTENEDOR
-========================================================= */
-
-.canales-slider {
-  position: relative;
-
+.canales-grid {
   width: 100%;
-
-  overflow-x: auto;
-  overflow-y: hidden;
-
-  background: #ffffff;
-
-  border-radius: 22px;
-
-
-  scrollbar-width: none;
-
-  cursor: default;
-}
-
-.canales-slider::-webkit-scrollbar {
-  display: none;
 }
 
 
@@ -41,17 +19,13 @@
 .canales-track {
   display: grid;
 
-  grid-auto-flow: column;
-
-  grid-template-rows: repeat(3, 138px);
-
-  grid-auto-columns: 190px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 
   gap: 16px;
 
-  width: max-content;
+  width: 100%;
 
-  padding: 8px 4px;
+  padding: 4px;
 }
 
 
@@ -60,8 +34,9 @@
 ========================================================= */
 
 .canal-card {
-  width: 190px;
-  height: 138px;
+  width: 100%;
+  min-width: 0;
+  height: 164px;
 
   box-sizing: border-box;
 
@@ -174,38 +149,13 @@
 
 
 /* =========================================================
-   FADE
-========================================================= */
-
-.canales-fade {
-  position: absolute;
-
-  top: 0;
-  bottom: 0;
-
-  width: 45px;
-
-  z-index: 5;
-
-  pointer-events: none;
-}
-
-
-/* =========================================================
    TABLET
 ========================================================= */
 
 @media (max-width: 1100px) {
 
-  .canales-track {
-    grid-auto-columns: 175px;
-
-    grid-template-rows: repeat(3, 130px);
-  }
-
   .canal-card {
-    width: 175px;
-    height: 130px;
+    height: 154px;
   }
 
 }
@@ -218,16 +168,12 @@
 @media (max-width: 768px) {
 
   .canales-track {
-    grid-template-rows: repeat(2, 115px);
-
-    grid-auto-columns: 145px;
-
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
     gap: 12px;
   }
 
   .canal-card {
-    width: 145px;
-    height: 115px;
+    height: 132px;
 
     padding: 10px;
   }
@@ -254,8 +200,10 @@
     padding: 3px 8px;
   }
 
-  .canales-fade {
-    width: 25px;
-  }
+}
 
+@media (max-width: 480px) {
+  .canales-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

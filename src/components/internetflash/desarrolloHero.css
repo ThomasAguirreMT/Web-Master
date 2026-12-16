@@ -47,16 +47,16 @@
   background:
     linear-gradient(
       90deg,
-      rgba(0, 0, 0, 0.9) 0%,
-      rgba(0, 0, 0, 0.65) 35%,
-      rgba(0, 0, 0, 0.2) 75%,
-      rgba(0, 0, 0, 0.45) 100%
+      rgba(0, 0, 0, 0.5) 0%,
+      rgba(0, 0, 0, 0.28) 35%,
+      rgba(0, 0, 0, 0.08) 75%,
+      rgba(0, 0, 0, 0.3) 100%
     ),
     linear-gradient(
       0deg,
-      rgba(0, 0, 0, 0.7) 0%,
+      rgba(0, 0, 0, 0.45) 0%,
       transparent 50%,
-      rgba(0, 0, 0, 0.35) 100%
+      rgba(0, 0, 0, 0.2) 100%
     );
 }
 
@@ -201,125 +201,50 @@
 
 .hero-info {
   display: flex;
-  align-items: flex-end;
-
-  gap: 70px;
+  align-items: flex-start;
 
   margin-top: 60px;
 }
-
-
-.hero-description {
-  display: flex;
-  align-items: flex-start;
-
-  gap: 20px;
-
-  max-width: 520px;
-
-  opacity: 0;
-
-  animation:
-    fadeUp 1s ease forwards;
-
-  animation-delay: 1.2s;
-}
-
-
-.hero-small-line {
-  width: 50px;
-  height: 1px;
-
-  margin-top: 12px;
-
-  flex-shrink: 0;
-
-  background: white;
-}
-
-
-.hero-description p {
-  margin: 0;
-
-  color: rgba(255,255,255,.78);
-
-  font-family: "Montserrat", sans-serif;
-
-  font-size: 16px;
-
-  line-height: 1.8;
-}
-
 
 /* =========================================
    BOTON
 ========================================= */
 
 .hero-button {
-  display: flex;
-  align-items: center;
-
-  gap: 18px;
-
-  border: none;
-
-  padding: 0;
-
-
-  color: white;
-
-  cursor: pointer;
-
-  font-family: "Montserrat", sans-serif;
-
-  font-size: 11px;
-
-  font-weight: 700;
-
-  letter-spacing: 2px;
-
-  opacity: 0;
-
-  animation:
-    fadeUp 1s ease forwards;
-
-  animation-delay: 1.4s;
-
-  transition: 0.4s;
-}
-
-
-.hero-button b {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  width: 58px;
-  height: 58px;
-
-  border-radius: 50%;
-
-  border: 1px solid rgba(255,255,255,.6);
-
-  font-size: 22px;
-
-  font-weight: 400;
-
-  transition: 0.4s;
+  min-height: 54px;
+  max-width: 100%;
+  padding: 0 32px;
+  border: none;
+  border-radius: 999px;
+  text-decoration: none;
+  color: white;
+  background: linear-gradient(110deg, #08a9ee 0%, #303b9f 100%);
+  box-shadow: 0 10px 26px rgba(0, 115, 220, 0.28);
+  cursor: pointer;
+  font-family: "Montserrat", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  opacity: 0;
+  animation:
+    fadeUp 1s ease forwards;
+  animation-delay: 1.4s;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
 }
 
 
 .hero-button:hover {
-  transform: translateX(8px);
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 32px rgba(0, 115, 220, 0.38);
 }
 
-
-.hero-button:hover b {
-  background: white;
-
-  color: black;
-
-  transform: rotate(-45deg);
+.hero-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 6px;
 }
 
 
@@ -616,19 +541,10 @@
     margin-top: 40px;
   }
 
-  .hero-description p {
-    font-size: 14px;
-
-    line-height: 1.7;
-  }
-
   .hero-button {
-    font-size: 9px;
-  }
-
-  .hero-button b {
-    width: 50px;
-    height: 50px;
+    min-height: 50px;
+    padding: 0 24px;
+    font-size: 14px;
   }
 
   .hero-side {

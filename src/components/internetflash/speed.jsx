@@ -40,18 +40,9 @@ export default function DesarrolloHero() {
         </h1>
 
         <div className="hero-info">
-
-          <div className="hero-description">
-            <div className="hero-small-line"></div>
-
-            <p>
-              Conectividad empresarial diseñada para
-              operar sin límites, con velocidad,
-              estabilidad y alto rendimiento.
-            </p>
-          </div>
-
-    
+          <a className="hero-button" href="#contacto">
+            Hablemos de tu proyecto
+          </a>
 
         </div>
 

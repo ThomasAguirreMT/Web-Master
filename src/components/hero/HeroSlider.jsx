@@ -15,14 +15,7 @@ import slidedesarrolloen from "../../assets/imageneshomecarrusel/slidedesarrollo
 
 
 const slides = [
-    {
-    type: "fiber",
-    title: "INTERNET DEDICADO DE ALTA VELOCIDAD",
-    subtitle: "PARA EMPRESAS E ISP",
-    description:
-      "Conectividad empresarial, enlaces dedicados y soluciones escalables para organizaciones y operadores.",
-    link: "/internet"
-  },
+ 
   {
     type: "image",
     variant: "dev",
@@ -36,7 +29,15 @@ const slides = [
   },
 
 
-
+   {
+    type: "fiber",
+    title: "INTERNET DEDICADO DE ALTA VELOCIDAD",
+    subtitle: "PARA EMPRESAS E ISP",
+    description:
+      "Conectividad empresarial, enlaces dedicados y soluciones escalables para organizaciones y operadores.",
+    link: "/internet"
+  },
+  
   {
     type: "image",
     variant: "tv",

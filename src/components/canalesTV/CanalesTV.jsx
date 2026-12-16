@@ -112,6 +112,32 @@ export default function CanalesTV() {
             <small>{CATEGORIAS.length}</small>
           </div>
 
+          <div className="tv-mobile-select">
+            <label htmlFor="tv-category-select">
+              Selecciona una categoría
+            </label>
+
+            <div className="tv-select-control">
+              <select
+                id="tv-category-select"
+                value={categoriaActiva}
+                onChange={(event) =>
+                  setCategoriaActiva(event.target.value)
+                }
+              >
+                {CATEGORIAS.map((categoria) => (
+                  <option key={categoria.key} value={categoria.key}>
+                    {categoria.titulo} ({conteo[categoria.key] ?? "-"})
+                  </option>
+                ))}
+              </select>
+
+              <span className="tv-select-chevron" aria-hidden="true">
+                ⌄
+              </span>
+            </div>
+          </div>
+
           <div className="tv-categories">
 
             {CATEGORIAS.map((categoria) => {
@@ -156,7 +182,7 @@ export default function CanalesTV() {
 
 
         {/* CONTENIDO DE CANALES */}
-        <main className="tv-content">
+        <main className="channels-content">
 
           <div className="channels-panel">
 

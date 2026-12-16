@@ -103,6 +103,10 @@
   flex-direction: column;
 }
 
+.tv-mobile-select {
+  display: none;
+}
+
 .tv-sidebar-title {
   display: flex;
   justify-content: space-between;
@@ -289,8 +293,9 @@
    CONTENT
 ========================================================= */
 
-.tv-content {
+.channels-content {
   min-width: 0;
+  width: 100%;
 }
 
 
@@ -299,6 +304,7 @@
 ========================================================= */
 
 .channels-panel {
+  width: 100%;
   overflow: hidden;
 
   background: #ffffff;
@@ -571,41 +577,54 @@
     margin-bottom: 10px;
   }
 
-  .tv-categories {
+  .tv-mobile-select {
     display: flex;
-
-    flex-direction: row;
-
-    overflow-x: auto;
-
+    flex-direction: column;
     gap: 8px;
-
-    padding: 3px 2px 10px;
-
-    scrollbar-width: none;
   }
 
-  .tv-categories::-webkit-scrollbar {
-    display: none;
+  .tv-mobile-select label {
+    color: #667085;
+    font-size: 12px;
+    font-weight: 700;
   }
 
-  .tv-item {
-    flex: 0 0 auto;
-
-    width: auto;
-
-    min-width: max-content;
-
-    min-height: 45px;
-
-    padding: 0 13px;
+  .tv-select-control {
+    position: relative;
   }
 
-  .tv-item:hover {
-    transform: none;
+  .tv-select-control select {
+    appearance: none;
+    width: 100%;
+    min-height: 50px;
+    padding: 0 44px 0 16px;
+    border: 1px solid #dfe4ee;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #1d2939;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
   }
 
-  .tv-arrow {
+  .tv-select-control select:focus-visible {
+    outline: 3px solid rgba(52, 72, 216, 0.25);
+    outline-offset: 2px;
+    border-color: #3448d8;
+  }
+
+  .tv-select-chevron {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    color: #3448d8;
+    font-size: 20px;
+    line-height: 1;
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+
+  .tv-categories {
     display: none;
   }
 

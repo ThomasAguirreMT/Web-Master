@@ -73,7 +73,7 @@
 
   max-width: 850px;
 
-  margin-bottom: 55px;
+  margin: 0 auto 55px;
 
   z-index: 2;
 }
@@ -159,10 +159,12 @@
 
   display: grid;
 
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
+  width: min(100%, 1280px);
+  margin: 0 auto;
 
-  grid-auto-rows: minmax(190px, auto);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  grid-auto-rows: minmax(220px, auto);
 
   gap: 20px;
 }
@@ -175,7 +177,8 @@
 .bnf2-card {
   position: relative;
 
-  min-height: 190px;
+  min-width: 0;
+  min-height: 220px;
 
   padding: 24px;
 
@@ -290,7 +293,7 @@
 
   margin: 0;
 
-  max-width: 90%;
+  max-width: calc(100% - 16px);
 
   color: white;
 
@@ -351,7 +354,7 @@
 
   z-index: 2;
 
-  flex: 1;
+  flex: 1 1 auto;
 
   display: flex;
 
@@ -359,16 +362,22 @@
 
   justify-content: center;
 
-  min-height: 75px;
+  min-height: 110px;
+  max-height: 160px;
 }
 
 
 .bnf2-card img {
-  width: 58px;
+  width: clamp(64px, 8vw, 104px);
 
-  height: 58px;
+  height: clamp(64px, 8vw, 104px);
+
+  max-width: 100%;
+
+  flex: 0 1 auto;
 
   object-fit: contain;
+  object-position: center;
 
   filter:
     drop-shadow(
@@ -418,14 +427,14 @@
   grid-column: 1;
   grid-row: span 2;
 
-  min-height: 400px;
+  min-height: 460px;
 
   padding: 30px;
 }
 
 
 .bnf2-big .bnf2-icon-wrapper {
-  min-height: 130px;
+  min-height: 180px;
 }
 
 
@@ -446,9 +455,9 @@
 
 
 .bnf2-big img {
-  width: 82px;
+  width: clamp(80px, 10vw, 120px);
 
-  height: 82px;
+  height: clamp(80px, 10vw, 120px);
 }
 
 
@@ -543,24 +552,24 @@
   }
 
   .bnf2-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
     gap: 16px;
   }
 
   .bnf2-card,
-  .bnf2-big,
   .bnf2-wide,
   .bnf2-card:nth-child(6) {
     grid-column: auto;
 
     grid-row: auto;
 
-    min-height: 230px;
+    min-height: 220px;
   }
 
   .bnf2-big {
-    min-height: 330px;
+    grid-column: span 2;
+    min-height: 300px;
   }
 
 }
@@ -570,7 +579,7 @@
    MOBILE
 ========================================================= */
 
-@media (max-width: 520px) {
+@media (max-width: 600px) {
 
   .bnf2-container {
     padding: 60px 20px;
@@ -600,8 +609,20 @@
     line-height: 1.6;
   }
 
+  .bnf2-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bnf2-card,
+  .bnf2-big,
+  .bnf2-wide,
+  .bnf2-card:nth-child(6) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
   .bnf2-card {
-    min-height: 240px;
+    min-height: 230px;
 
     padding: 22px;
 
@@ -609,7 +630,7 @@
   }
 
   .bnf2-big {
-    min-height: 350px;
+    min-height: 300px;
   }
 
   .bnf2-card h3 {
@@ -625,15 +646,15 @@
   }
 
   .bnf2-card img {
-    width: 55px;
+    width: clamp(68px, 18vw, 88px);
 
-    height: 55px;
+    height: clamp(68px, 18vw, 88px);
   }
 
   .bnf2-big img {
-    width: 70px;
+    width: clamp(76px, 20vw, 96px);
 
-    height: 70px;
+    height: clamp(76px, 20vw, 96px);
   }
 
 }

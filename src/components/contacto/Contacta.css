@@ -56,20 +56,6 @@ flex:0 0 auto;
 
     background:transparent;
 
-    opacity:0;
-
-    transform:translateY(35px);
-
-    transition:.8s;
-
-}
-
-.ce-visible{
-
-    opacity:1;
-
-    transform:none;
-
 }
 
 
@@ -98,28 +84,9 @@ flex:0 0 auto;
 
 }
 
+#contacto{
 
-/*==========================================
-ANIMACIÓN DE ENTRADA
-==========================================*/
-
-.ce-left,
-.ce-form{
-
-    opacity:0;
-
-    transform:translateY(35px);
-
-    transition:opacity .8s ease, transform .8s ease;
-
-}
-
-.ce-visible .ce-left,
-.ce-visible .ce-form{
-
-    opacity:1;
-
-    transform:translateY(0);
+    scroll-margin-top:calc(var(--navbar-height, 75px) + 16px);
 
 }
 
@@ -627,31 +594,5 @@ min-height:60px;
 .arrow{
 
 color:#38b6ff;
-
-}
-
-.typing-cursor{
-
-font-weight:300;
-
-color:#38b6ff;
-
-animation:blink .8s infinite;
-
-}
-
-@keyframes blink{
-
-0%,50%{
-
-opacity:1;
-
-}
-
-51%,100%{
-
-opacity:0;
-
-}
 
 }

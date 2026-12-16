@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 
-import "./Proteccioninfantil.css";
+import "./Proteccioninfantil.theme.css";
 
 import {
     FiShield,
@@ -55,45 +55,76 @@ export default function Pinfantil() {
             {/* HERO */}
 
             <div className="proteccion-hero">
+                <div className="proteccion-hero__copy">
 
-        
+                    <h1>
+                        Internet seguro para niños y adolescentes
+                    </h1>
 
-                <h1>
-                    Internet seguro para niños y adolescentes
-                </h1>
+                    <p>
+                        En WEB MASTER promovemos el uso responsable de Internet,
+                        la prevención de la explotación sexual infantil y la
+                        protección frente a la violencia digital.
+                    </p>
 
-                <p>
+                    <div className="proteccion-hero__actions">
+                        <a
+                            href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=18309"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hero-btnon proteccion-hero__primary"
+                        >
+                            Consultar Ley 679
+                            <FiExternalLink aria-hidden="true" />
+                        </a>
+                        <a href="#canales" className="proteccion-hero__secondary">
+                            Ver canales de ayuda
+                        </a>
+                    </div>
+                </div>
 
-                    En WEB MASTER promovemos el uso responsable de Internet y
-                    apoyamos la prevención de la explotación sexual infantil,
-                    el acceso a contenido ilegal y cualquier forma de violencia
-                    digital.
-
-                </p>
-
-                <a
-
-                    href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=18309"
-
-                    target="_blank"
-
-                    rel="noopener noreferrer"
-
-                    className="hero-btnon"
-
-                >
-
-                    Consultar Ley 679
-
-                    <FiExternalLink />
-
-                </a>
-
+                <aside className="proteccion-hero__help" aria-labelledby="proteccion-help-title">
+                    <div className="proteccion-hero__help-label">
+                        <FiShield aria-hidden="true" />
+                        <span>AYUDA OFICIAL</span>
+                    </div>
+                    <h2 id="proteccion-help-title">¿Necesitas reportar?</h2>
+                    <p>
+                        No compartas ni descargues el contenido. Repórtalo directamente
+                        en uno de estos canales oficiales.
+                    </p>
+                    <a
+                        href="https://www.teprotejo.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="proteccion-hero__report"
+                    >
+                        Reportar en Te Protejo
+                        <FiExternalLink aria-hidden="true" />
+                    </a>
+                    <a
+                        href="https://caivirtual.policia.gov.co/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="proteccion-hero__report proteccion-hero__report--secondary"
+                    >
+                        Abrir CAI Virtual
+                        <FiExternalLink aria-hidden="true" />
+                    </a>
+                </aside>
             </div>
+
+            <nav className="proteccion-quick-nav" aria-label="Secciones de protección infantil">
+                <a href="#compromiso">Nuestro compromiso</a>
+                <a href="#padres">Guía para familias</a>
+                <a href="#riesgos">Riesgos digitales</a>
+                <a href="#canales">Canales de ayuda</a>
+                <a href="#preguntas">Preguntas frecuentes</a>
+            </nav>
 
             {/* COMPROMISO */}
 
-            <section className="compromiso">
+            <section className="compromiso" id="compromiso">
 
                 <h2>
 
@@ -113,7 +144,6 @@ export default function Pinfantil() {
 
                     <div className="compromiso-card">
 
-                        <FiShield />
 
                         <h3>
 
@@ -132,7 +162,6 @@ export default function Pinfantil() {
 
                     <div className="compromiso-card">
 
-                        <FiUsers />
 
                         <h3>
 
@@ -151,7 +180,6 @@ export default function Pinfantil() {
 
                     <div className="compromiso-card">
 
-                        <FiCheckCircle />
 
                         <h3>
 
@@ -170,7 +198,6 @@ export default function Pinfantil() {
 
                     <div className="compromiso-card">
 
-                        <FiAlertTriangle />
 
                         <h3>
 
@@ -197,7 +224,7 @@ export default function Pinfantil() {
                         CONSEJOS PARA PADRES
                     ========================= */}
 
-            <section className="padres">
+            <section className="padres" id="padres">
 
                 <h2>Recomendaciones para padres y acudientes</h2>
 
@@ -267,7 +294,7 @@ export default function Pinfantil() {
                         RIESGOS
                 ========================= */}
 
-            <section className="riesgos">
+            <section className="riesgos" id="riesgos">
 
                 <h2>Principales riesgos en Internet</h2>
 
@@ -332,7 +359,7 @@ export default function Pinfantil() {
                     CANALES OFICIALES
                 ========================= */}
 
-            <section className="canales">
+            <section className="canales" id="canales">
                 <h2>Canales Oficiales de Denuncia</h2>
 
                 <p>
@@ -408,7 +435,7 @@ export default function Pinfantil() {
                         FAQ
                     ========================= */}
 
-            <section className="faq">
+            <section className="faq" id="preguntas">
 
                 <h2>Preguntas Frecuentes</h2>
 
@@ -423,6 +450,9 @@ export default function Pinfantil() {
 
                             <button
                                 className="faq-question"
+                                type="button"
+                                aria-expanded={faqAbierta === index}
+                                aria-controls={`faq-answer-${index}`}
                                 onClick={() => toggleFAQ(index)}
                             >
 
@@ -437,7 +467,9 @@ export default function Pinfantil() {
                             </button>
 
                             <div
+                                id={`faq-answer-${index}`}
                                 className={`faq-answer ${faqAbierta === index ? "show" : ""}`}
+                                aria-hidden={faqAbierta !== index}
                             >
 
                                 <p>{item.respuesta}</p>

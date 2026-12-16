@@ -17,7 +17,7 @@ export default function RankingSection() {
 
 
         <h2>
-          ESTAMOS EN EL <strong>QUINTO</strong>
+          ESTAMOS EN EL <strong>CUARTO</strong>
           <br />
           PUESTO DEL <strong>RANKING</strong>
           <br />
@@ -41,7 +41,7 @@ export default function RankingSection() {
 
             <div className="ranking-number">
 
-              <h1>5</h1>
+              <h1>4</h1>
 
               <span>PUESTO</span>
 

@@ -11,8 +11,9 @@ const TelevisionPage = () => {
   return (
     <>
       <Television />
+            <CanalesTV />
+
       <NuestraTV />
-      <CanalesTV />
       <Banner />
       <ContactSection />
 

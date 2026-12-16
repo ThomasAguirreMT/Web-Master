@@ -1,5 +1,5 @@
 import "./Contacta.css";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 import {
   FaWhatsapp,
@@ -10,15 +10,6 @@ import {
 } from "react-icons/fa6";
 
 export default function ContactElite() {
-  const ref = useRef();
-
-  /* ===========================
-     EFECTO MAQUINA DE ESCRIBIR
-  =========================== */
-
-  const textoCompleto = "CONTÁCTANOS";
-  const [titulo, setTitulo] = useState("");
-
   /* ===========================
      FORMULARIO
   =========================== */
@@ -60,49 +51,8 @@ ${form.mensaje}
     );
   };
 
-  /* ===========================
-     ANIMACIÓN AL HACER SCROLL
-  =========================== */
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          ref.current.classList.add("ce-visible");
-        }
-      },
-      {
-        threshold: 0.2,
-      }
-    );
-
-    if (ref.current) observer.observe(ref.current);
-
-    return () => observer.disconnect();
-  }, []);
-
-  /* ===========================
-     MAQUINA DE ESCRIBIR
-  =========================== */
-
-  useEffect(() => {
-    let i = 0;
-
-    const escribir = setInterval(() => {
-      setTitulo(textoCompleto.slice(0, i + 1));
-
-      i++;
-
-      if (i >= textoCompleto.length) {
-        clearInterval(escribir);
-      }
-    }, 110);
-
-    return () => clearInterval(escribir);
-  }, []);
-
   return (
-    <section className="ce-container" ref={ref}>
+    <section className="ce-container" id="contacto">
       {/*==========================================
       COLUMNA IZQUIERDA
       ==========================================*/}
@@ -110,10 +60,7 @@ ${form.mensaje}
       <div className="ce-left">
         <h2 className="ce-title">
           <span className="arrow">›</span>
-
-          {titulo}
-
-          <span className="typing-cursor">|</span>
+          CONTÁCTANOS
         </h2>
 
         {/* WhatsApp */}

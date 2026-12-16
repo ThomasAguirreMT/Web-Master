@@ -1,4 +1,4 @@
-import "./Normativa.css";
+import "./Normativa.theme.css";
 import { FiFileText, FiExternalLink } from "react-icons/fi";
 
 const regulaciones = [
@@ -95,10 +95,12 @@ export default function Normativa() {
             </div>
 
             <div className="normativa-card">
-
-                <h2>Marco Normativo</h2>
-
-              
+                <div className="normativa-card__heading">
+                    <div>
+                        <h2>Marco Normativo</h2>
+                    </div>
+                
+                </div>
 
                 <div className="regulaciones-grid">
 
@@ -114,13 +116,13 @@ export default function Normativa() {
                         >
 
                             <span className="regulacion-icon">
-                                <FiFileText />
+                                <FiFileText aria-hidden="true" />
                             </span>
 
                             <p>{item.titulo}</p>
 
                             <div className="regulacion-arrow">
-                                <FiExternalLink />
+                                <FiExternalLink aria-hidden="true" />
                             </div>
 
                         </a>

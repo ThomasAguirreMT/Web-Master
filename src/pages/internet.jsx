@@ -1,5 +1,4 @@
 
-import DesarrolloHero from "../components/internetflash/speed";
 import Animations from "../components/animations/animations";
 import NuestrosPlanes from "../components/NuestrosPlanes/NuestrosPlanes";
 import RankingSection from "../components/ranking/Ranking";
@@ -13,16 +12,16 @@ const Internet = () => {
 
   return (
     <>
-    
-            <ColombiaFiberMap />
 
-      <DesarrolloHero />
+      <ColombiaFiberMap />
+
 
 
       <NuestrosPlanes />
       <RankingSection />
-      <CTAWhatsapp />
       <Animations />
+      <CTAWhatsapp />
+
 
       <ContactSection />
 
