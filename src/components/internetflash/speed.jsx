@@ -40,7 +40,12 @@ export default function DesarrolloHero() {
         </h1>
 
         <div className="hero-info">
-          <a className="hero-button" href="#contacto">
+          <a
+            className="hero-button"
+            href="https://wa.me/573176683567?text=¡Hola!%20Estoy%20interesado%20en%20adquiri%20el%20servicio%20de%20internet%20dedicado"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Hablemos de tu proyecto
           </a>
 

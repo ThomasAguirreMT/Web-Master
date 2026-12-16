@@ -446,6 +446,96 @@ padding:70px 22px;
 
 }
 
+/* Ajustes de contenido: presentación más directa y menos recargada */
+.speedtest-header {
+    max-width: 780px;
+    margin-bottom: 42px;
+    text-align: left;
+}
+
+.speedtest-kicker,
+.section-label {
+    color: #62b8ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+}
+
+.speedtest-header h1 {
+    max-width: 720px;
+    font-size: clamp(38px, 5vw, 58px);
+    margin-bottom: 18px;
+}
+
+.speedtest-header p:last-child {
+    max-width: 650px;
+    font-size: 17px;
+    line-height: 1.75;
+}
+
+.speedtest-card {
+    max-width: 1450px;
+    margin: 0 auto 64px;
+    padding: 34px;
+    background: #0b1420;
+    border-color: rgba(98, 184, 255, .2);
+}
+
+.speedtest-card-header { margin-bottom: 24px; }
+.speedtest-card-header h2 { margin-bottom: 8px; }
+.speedtest-card-header p { max-width: 650px; }
+
+.speedtest-help {
+    max-width: 1100px;
+    padding: 0 0 58px;
+    margin-bottom: 58px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.help-heading { margin-bottom: 26px; }
+.help-heading h2 { text-align: left; font-size: 34px; margin-bottom: 8px; }
+.help-description { text-align: left; margin: 0; }
+
+.recommendations {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 42px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+}
+
+.recommendations li {
+    display: flex;
+    gap: 18px;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.recommendations li:hover { transform: none; background: transparent; }
+.step-number { color: #4aa9ff; font-size: 12px; font-weight: 800; letter-spacing: 1px; padding-top: 2px; }
+.recommendations strong { display: block; color: #edf4ff; font-size: 16px; margin-bottom: 5px; }
+.recommendations p { color: #9eafc0; font-size: 14px; line-height: 1.55; margin: 0; }
+
+.speedtest-info { max-width: 1100px; margin: 0 auto; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.info-card { min-height: 0; padding: 26px; border-radius: 14px; background: rgba(13, 23, 35, .7); }
+.info-card:hover { transform: translateY(-3px); }
+.info-icon { width: auto; height: auto; justify-content: flex-start; background: transparent; color: #62b8ff; font-size: 25px; font-weight: 700; margin-bottom: 18px; }
+.info-card h3 { font-size: 18px; margin-bottom: 10px; }
+.info-card p { font-size: 14px; line-height: 1.65; }
+
+@media(max-width:768px) {
+    .speedtest-header { text-align: left; margin-bottom: 32px; }
+    .speedtest-card { padding: 22px; }
+    .recommendations { grid-template-columns: 1fr; }
+    .speedtest-info { grid-template-columns: 1fr; }
+}
+
 .speedtest-header h1{
 
 font-size:38px;
@@ -508,4 +598,37 @@ padding:28px;
 
 }
 
+}
+
+/* Presentación directa: el medidor es lo primero y la guía queda después. */
+.speedtest-header { max-width: 780px; margin-bottom: 42px; text-align: left; }
+.speedtest-kicker, .section-label { color: #62b8ff; font-size: 12px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; margin: 0 0 12px; }
+.speedtest-header h1 { max-width: 720px; font-size: clamp(38px, 5vw, 58px); margin-bottom: 18px; }
+.speedtest-header p:last-child { max-width: 650px; font-size: 17px; line-height: 1.75; }
+.speedtest-card { max-width: 1450px; margin: 0 auto 64px; padding: 34px; background: #0b1420; border-color: rgba(98,184,255,.2); }
+.speedtest-card-header { margin-bottom: 24px; }
+.speedtest-card-header h2 { margin-bottom: 8px; }
+.speedtest-card-header p { max-width: 650px; }
+.speedtest-help { max-width: 1100px; padding: 0 0 58px; margin: 0 auto 58px; background: transparent; border: 0; box-shadow: none; }
+.help-heading { margin-bottom: 26px; }
+.help-heading h2 { text-align: left; font-size: 34px; margin-bottom: 8px; }
+.help-description { text-align: left; margin: 0; }
+.recommendations { display: grid; grid-template-columns: repeat(2,1fr); gap: 0 42px; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(255,255,255,.1); }
+.recommendations li { display: flex; gap: 18px; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+.recommendations li:hover { transform: none; background: transparent; }
+.step-number { color: #4aa9ff; font-size: 12px; font-weight: 800; letter-spacing: 1px; padding-top: 2px; }
+.recommendations strong { display: block; color: #edf4ff; font-size: 16px; margin-bottom: 5px; }
+.recommendations p { color: #9eafc0; font-size: 14px; line-height: 1.55; margin: 0; }
+.speedtest-info { max-width: 1100px; margin: 0 auto; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.info-card { min-height: 0; padding: 26px; border-radius: 14px; background: rgba(13,23,35,.7); }
+.info-card:hover { transform: translateY(-3px); }
+.info-icon { width: auto; height: auto; justify-content: flex-start; background: transparent; color: #62b8ff; font-size: 25px; font-weight: 700; margin-bottom: 18px; }
+.info-card h3 { font-size: 18px; margin-bottom: 10px; }
+.info-card p { font-size: 14px; line-height: 1.65; }
+
+@media(max-width:768px) {
+    .speedtest-header { text-align: left; margin-bottom: 32px; }
+    .speedtest-card { padding: 22px; }
+    .recommendations { grid-template-columns: 1fr; }
+    .speedtest-info { grid-template-columns: 1fr; }
 }

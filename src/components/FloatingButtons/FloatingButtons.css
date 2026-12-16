@@ -200,3 +200,134 @@
   .contact-panel { width: calc(100vw - 32px); right: 16px; }
   .floating-button:hover { width: 210px; }
 }
+
+/* Tecnología: superficie glass, acentos neón y microinteracciones */
+.floating-button {
+  isolation: isolate;
+  transition: width .4s cubic-bezier(.4,0,.2,1), border-radius .4s cubic-bezier(.4,0,.2,1), box-shadow .25s ease, transform .25s ease;
+}
+
+.floating-button::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  border: 1px solid rgba(255,255,255,.28);
+  pointer-events: none;
+}
+
+.floating-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.18), transparent 75%);
+  transform: translateX(-130%);
+  transition: transform .6s ease;
+  pointer-events: none;
+}
+
+.speed {
+  background: linear-gradient(135deg, #176bff 0%, #102a70 100%);
+  box-shadow: 0 8px 26px rgba(23,107,255,.38), 0 0 0 1px rgba(84,157,255,.25);
+}
+
+.whatsapp {
+  background: linear-gradient(135deg, #16d97b 0%, #087a59 100%);
+  box-shadow: 0 8px 26px rgba(22,217,123,.35), 0 0 0 1px rgba(103,255,185,.22);
+}
+
+.floating-button:hover { transform: translateY(-2px); }
+.floating-button:hover::after { transform: translateX(130%); }
+.speed:hover { box-shadow: 0 12px 34px rgba(23,107,255,.55), 0 0 22px rgba(23,107,255,.24); }
+.whatsapp:hover { box-shadow: 0 12px 34px rgba(22,217,123,.5), 0 0 22px rgba(22,217,123,.22); }
+
+.floating-button span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.icon {
+  background: rgba(4,14,37,.2);
+  border-left: 1px solid rgba(255,255,255,.22);
+}
+
+.whatsapp-icon { animation: pulse-wp-tech 2.8s ease-out infinite; }
+@keyframes pulse-wp-tech {
+  0% { box-shadow: 0 0 0 0 rgba(22,217,123,.48); }
+  70% { box-shadow: 0 0 0 15px rgba(22,217,123,0); }
+  100% { box-shadow: 0 0 0 0 rgba(22,217,123,0); }
+}
+
+.contact-panel {
+  background: linear-gradient(145deg, rgba(12,25,54,.98), rgba(5,13,31,.98));
+  border: 1px solid rgba(86,164,255,.28);
+  box-shadow: 0 20px 48px rgba(0,0,0,.35), 0 0 30px rgba(23,107,255,.12);
+  color: #f4f8ff;
+  backdrop-filter: blur(16px);
+}
+
+.close-btn { background: rgba(255,255,255,.08); color: #9fb5d7; }
+.close-btn:hover { background: rgba(255,255,255,.16); color: #fff; }
+.contact-panel h4 { color: #d7e7ff; }
+
+.contact-option {
+  border: 1px solid rgba(135,177,232,.18);
+  color: #fff;
+  background: rgba(255,255,255,.045);
+  transition: background .18s, border-color .18s, transform .18s, box-shadow .18s;
+}
+
+.contact-option:hover {
+  background: rgba(40,135,255,.12);
+  border-color: rgba(83,165,255,.52);
+  box-shadow: 0 0 18px rgba(23,107,255,.12);
+}
+
+.contact-option span { color: #8ca7cc; }
+.contact-option strong { color: #f5f9ff; }
+.contact-option.active {
+  background: linear-gradient(135deg, rgba(22,217,123,.16), rgba(10,107,91,.16));
+  border-color: rgba(22,217,123,.48);
+  box-shadow: inset 3px 0 0 #16d97b, 0 0 18px rgba(22,217,123,.1);
+}
+.contact-option.active span { color: #5ce9ad; }
+.contact-option.active strong { color: #e8fff4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-button, .floating-button::after, .icon, .whatsapp-icon, .contact-panel { animation: none; transition: none; }
+}
+
+/* Acabado limpio: un solo color por botón, sin borde interno doble. */
+.floating-button::before,
+.floating-button::after {
+  display: none;
+}
+
+.speed {
+  background: #176bff;
+}
+
+.whatsapp {
+  background: #16b968;
+}
+
+.icon {
+  background: transparent;
+  border-left: 0;
+}
+
+/* Tipografía más limpia y profesional para las etiquetas */
+.floating-button {
+  font-family: "Montserrat", "Inter", "Segoe UI", sans-serif;
+  letter-spacing: .01em;
+}
+
+.floating-button span {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  text-rendering: optimizeLegibility;
+}

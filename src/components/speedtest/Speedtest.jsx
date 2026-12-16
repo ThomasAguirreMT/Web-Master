@@ -1,230 +1,103 @@
-import { useEffect, useState } from "react";
 import "./Speedtest.css";
 
 export default function SpeedTest() {
+  return (
+    <section className="speedtest">
+      <div className="speedtest-glow" />
 
-    const [fechaHora, setFechaHora] = useState(new Date());
+      <header className="speedtest-header">
+        <p className="speedtest-kicker">Conoce tu conexión</p>
+        <h1>Prueba la velocidad de tu Internet</h1>
+        <p>
+          Haz la prueba directamente desde esta página y revisa si tu conexión
+          está funcionando como debería.
+        </p>
+      </header>
 
-    useEffect(() => {
+      {/* La prueba queda antes de las recomendaciones para que sea lo primero que encuentre el usuario. */}
+      <section className="speedtest-card" aria-labelledby="speedtest-title">
+        <div className="speedtest-card-header">
+          <div>
+            <p className="section-label">Prueba en línea</p>
+            <h2 id="speedtest-title">Mide tu conexión</h2>
+            <p>
+              Presiona el botón de inicio dentro del medidor y espera a que
+              termine. El resultado mostrará tu descarga, carga y ping.
+            </p>
+          </div>
+        </div>
 
-        const intervalo = setInterval(() => {
-            setFechaHora(new Date());
-        }, 1000);
+        <div className="speedtest-frame-container">
+          <iframe
+            title="Prueba de velocidad de Internet"
+            src="https://webmaster.speedtestcustom.com"
+            className="speedtest-frame"
+            frameBorder="0"
+            loading="lazy"
+            allow="fullscreen"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        </div>
+      </section>
 
-        return () => clearInterval(intervalo);
+      <section className="speedtest-help" aria-labelledby="help-title">
+        <div className="help-heading">
+          <p className="section-label">Para obtener un resultado confiable</p>
+          <h2 id="help-title">¿Cómo hacer la prueba?</h2>
+          <p className="help-description">
+            Sigue estos pasos sencillos antes de iniciar el medidor.
+          </p>
+        </div>
 
-    }, []);
-
-    const fecha = fechaHora.toLocaleDateString("es-CO", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-    });
-
-    const hora = fechaHora.toLocaleTimeString("es-CO", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-    });
-
-    return (
-
-        <section className="speedtest">
-
-            <div className="speedtest-glow"></div>
-
-            {/* HERO */}
-
-            <div className="speedtest-header">
-
-                <span className="badge">
-                    SPEED TEST
-                </span>
-
-                <h1>
-                    Comprueba la velocidad de tu conexión
-                </h1>
-
-                <p>
-                    Realiza una medición de velocidad directamente desde los
-                    servidores de <strong>Web Master</strong> y conoce el
-                    rendimiento de tu conexión a Internet en tiempo real.
-                </p>
-
+        <ol className="recommendations">
+          <li>
+            <span className="step-number">01</span>
+            <div>
+              <strong>Conéctate al equipo que quieres revisar</strong>
+              <p>Si es posible, utiliza un cable de red (Ethernet).</p>
             </div>
-
-            {/* RECOMENDACIONES */}
-
-            <section className="speedtest-help">
-
-                <h2>Antes de comenzar...</h2>
-
-                <p className="help-description">
-                    Para obtener resultados confiables sigue estas recomendaciones.
-                    Una correcta medición permitirá conocer el verdadero rendimiento
-                    de tu conexión.
-                </p>
-
-                <div className="recommendations">
-
-                    <div>✔ Conecta el computador mediante cable de red (Ethernet).</div>
-
-                    <div>✔ Cierra aplicaciones, descargas y servicios que utilicen Internet.</div>
-
-                    <div>✔ Evita que otros dispositivos estén utilizando la red durante la prueba.</div>
-
-                    <div>✔ Reinicia el router si llevas mucho tiempo sin hacerlo.</div>     
-
-                    <div>✔ Ejecuta la prueba al menos dos veces y compara los resultados.</div>
-
-                    <div>✔ Si los resultados continúan siendo bajos, comunícate con soporte técnico.</div>
-
-                </div>
-
-            </section>
-
-            {/* SPEED TEST */}
-
-            <section className="speedtest-card">
-
-                <div className="speedtest-card-header">
-
-                    <div>
-
-                        <h2>Iniciar prueba de velocidad</h2>
-
-                        <p>
-                            Cuando estés listo, presiona <strong>"COMENZAR"</strong>
-                            para medir la velocidad de descarga, carga y latencia
-                            utilizando los servidores de Web Master.
-                        </p>
-
-                    </div>
-
-                    <div className="status-online">
-                        🟢 Servidor Online
-                    </div>
-
-                </div>
-
-                {/* INFORMACIÓN EN TIEMPO REAL */}
-
-                <div className="speedtest-status">
-
-                    <div className="status-box">
-
-                        <span>Fecha actual</span>
-
-                        <strong>{fecha}</strong>
-
-                    </div>
-
-                    <div className="status-box">
-
-                        <span>Hora actual</span>
-
-                        <strong>{hora}</strong>
-
-                    </div>
-
-                    <div className="status-box">
-
-                        <span>Zona horaria</span>
-
-                        <strong>Colombia (GMT-5)</strong>
-
-                    </div>
-
-                    <div className="status-box">
-
-                        <span>Estado</span>
-
-                        <strong className="online-text">
-                            Funcionando
-                        </strong>
-
-                    </div>
-
-                </div>
-
-                {/* IFRAME */}
-
-                <div className="speedtest-frame-container">
-
-                    <iframe
-                        title="Speed Test Web Master"
-                        src="https://webmaster.speedtestcustom.com"
-                        className="speedtest-frame"
-                        frameBorder="0"
-                        loading="lazy"
-                        allow="fullscreen"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                    />
-
-                </div>
-
-            </section>
-
-            {/* INFORMACIÓN */}
-
-            <section className="speedtest-info">
-
-                <div className="info-card">
-
-                    <div className="info-icon">⬇</div>
-
-                    <h3>Velocidad de descarga</h3>
-
-                    <p>
-                        Es la velocidad con la que recibes información desde Internet.
-                        Afecta la navegación, streaming, videojuegos y descargas.
-                    </p>
-
-                </div>
-
-                <div className="info-card">
-
-                    <div className="info-icon">⬆</div>
-
-                    <h3>Velocidad de carga</h3>
-
-                    <p>
-                        Indica qué tan rápido envías información a Internet.
-                        Es importante para videollamadas y almacenamiento en la nube.
-                    </p>
-
-                </div>
-
-                <div className="info-card">
-
-                    <div className="info-icon">📡</div>
-
-                    <h3>Ping</h3>
-
-                    <p>
-                        Mide el tiempo de respuesta entre tu equipo y el servidor.
-                        Un ping bajo ofrece una mejor experiencia.
-                    </p>
-
-                </div>
-
-                <div className="info-card">
-
-                    <div className="info-icon">🦾</div>
-
-                    <h3>Latencia</h3>
-
-                    <p>
-                        Una latencia baja mejora los juegos en línea,
-                        videollamadas y aplicaciones en tiempo real.
-                    </p>
-
-                </div>
-
-            </section>
-
-        </section>
-
-    );
+          </li>
+          <li>
+            <span className="step-number">02</span>
+            <div>
+              <strong>Cierra lo que esté usando Internet</strong>
+              <p>Pausa descargas, videos, videojuegos y videollamadas.</p>
+            </div>
+          </li>
+          <li>
+            <span className="step-number">03</span>
+            <div>
+              <strong>Inicia la prueba</strong>
+              <p>Presiona comenzar y espera hasta que el medidor finalice.</p>
+            </div>
+          </li>
+          <li>
+            <span className="step-number">04</span>
+            <div>
+              <strong>Compara el resultado</strong>
+              <p>Haz dos mediciones en diferentes momentos del día.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section className="speedtest-info" aria-label="Qué significa cada resultado">
+        <div className="info-card">
+          <div className="info-icon">↓</div>
+          <h3>Descarga</h3>
+          <p>La rapidez con la que recibes información, ves videos o navegas.</p>
+        </div>
+        <div className="info-card">
+          <div className="info-icon">↑</div>
+          <h3>Carga</h3>
+          <p>La rapidez con la que envías archivos o participas en videollamadas.</p>
+        </div>
+        <div className="info-card">
+          <div className="info-icon">ms</div>
+          <h3>Ping</h3>
+          <p>El tiempo que tarda tu conexión en responder al servidor.</p>
+        </div>
+      </section>
+    </section>
+  );
 }

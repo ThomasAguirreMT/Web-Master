@@ -596,3 +596,35 @@ min-height:60px;
 color:#38b6ff;
 
 }
+
+/*======================================
+  TRANSICIÓN DEL TÍTULO
+======================================*/
+
+.ce-title {
+    overflow: hidden;
+    white-space: nowrap;
+    width: fit-content;
+    max-width: 0;
+    border-right: 3px solid #38b6ff;
+    animation: ceTitleTyping 1.8s steps(14, end) .15s forwards,
+               ceTitleCursor .75s step-end 2.1s 3;
+}
+
+@keyframes ceTitleTyping {
+    from { max-width: 0; }
+    to { max-width: 100%; }
+}
+
+@keyframes ceTitleCursor {
+    0%, 100% { border-color: #38b6ff; }
+    50% { border-color: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ce-title {
+        max-width: 100%;
+        border-right-color: transparent;
+        animation: none;
+    }
+}
